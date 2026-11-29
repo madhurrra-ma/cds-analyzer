@@ -213,6 +213,14 @@ def test_gemini_is_the_provider(clean_env, monkeypatch):
     assert s["provider"] == "gemini" and s["configured"] and s["model"] == "gemini-flash-latest" and s["key_name"] == "GEMINI_API_KEY"
 
 
+def test_streamlit_cloud_is_detected_from_the_checkout_path(monkeypatch):
+    from pathlib import PurePosixPath
+    monkeypatch.setattr(config, "ROOT", PurePosixPath("/mount/src/cds-analyzer"))
+    assert config.on_streamlit_cloud()
+    monkeypatch.setattr(config, "ROOT", PurePosixPath("/home/user/cds-analyzer"))
+    assert not config.on_streamlit_cloud()
+
+
 def test_real_gemini_sdk_rejects_a_bad_key_cleanly():
     """Uses the real google-genai SDK with an invalid key and a one-word prompt; no project data is sent."""
     pytest.importorskip("google.genai")

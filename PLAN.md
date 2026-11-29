@@ -6,7 +6,7 @@ A web tool that turns concurrent-data-structure benchmark runs into measured ana
 and evidence-checked explanations of bottlenecks, demonstrated on six ASCYLIB-Cpp linked lists on PARAM Ananta.
 
 ## Phase 1: Launch → Midpoint
-- [x] Benchmark six linked lists on PARAM Ananta: 1,512 configurations × 3 repetitions (throughput) — @madhurrra-ma, Lavanya Gupta
+- [x] Benchmark six linked lists on PARAM Ananta: 1,512 configurations × 3 repetitions (throughput) — @madhurrra-ma, @lvnygupta
 - [x] Clean, validated dataset and statistical aggregation
 - [x] First ML model (Random Forest) and SHAP analysis
 - [x] Mid-review poster (`docs/talks/midpoint_poster.pdf`)

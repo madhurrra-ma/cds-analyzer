@@ -18,6 +18,12 @@ DEFAULT_PROVIDER = "gemini"
 KEY_NAME = PROVIDERS[DEFAULT_PROVIDER]["keys"][0]
 
 
+def on_streamlit_cloud() -> bool:
+    """True when the app runs on Streamlit Community Cloud, which checks repositories out under /mount/src.
+    There the key comes from the app's Secrets setting (root-level secrets become environment variables), not a .env file."""
+    return ROOT.as_posix().startswith("/mount/src/")
+
+
 def _read_text(path: Path) -> str:
     """Read .env whatever Notepad saved it as (UTF-8, UTF-8 with BOM, or UTF-16)."""
     raw = path.read_bytes()

@@ -37,6 +37,10 @@ def render(ctx: dict) -> None:
     s = config.settings()
     if s["configured"]:
         st.success(f"{s['provider_name']} is configured (model: {s['model']}). The key stays on the server and is never sent to the browser.")
+    elif config.on_streamlit_cloud():
+        st.info("No API key is configured, so explanations cannot be generated in this public demo. Everything else in the app works without it.\n\n"
+                "To try explanations, run the app on your own computer with a Gemini key (see the README), or, if you deploy your own copy "
+                "on Streamlit Community Cloud, add `GEMINI_API_KEY = \"your key\"` in the app's **Settings → Secrets**.")
     else:
         st.info(f"No API key is configured, so explanations cannot be generated yet. Everything else in the app works without it.\n\n"
                 f"To enable Gemini: create a key at aistudio.google.com (Get API key), copy `.env.example` to `.env` next to "

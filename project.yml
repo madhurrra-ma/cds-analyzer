@@ -1,7 +1,7 @@
 # Read by the Turing House dashboard. Keep it up to date.
 name: "CDS Analyzer: AI-Assisted Performance Characterization of Concurrent Data Structures"
 status: completed   # proposed | launched | in-progress | mid-review | completed | paused | archived
-maintainers: [madhurrra-ma, Lavanya Gupta]
+maintainers: [madhurrra-ma, lvnygupta]
 mentor: Prof. Ajay Singh
 repo: https://github.com/madhurrra-ma/cds-analyzer
 demo: https://cds-analyzer.streamlit.app
