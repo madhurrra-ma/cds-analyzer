@@ -31,7 +31,7 @@ Optional extras:
 ```bash
 cp .env.example .env          # then paste a Gemini API key after GEMINI_API_KEY= (only section C needs it)
 pip install -r requirements-api.txt && uvicorn api:app --port 8000   # REST API, docs at http://localhost:8000/docs
-python -m pytest tests        # test suite (several minutes)
+pip install -r requirements-dev.txt && python -m pytest tests   # test suite (several minutes)
 ```
 
 ## What the web tool does
@@ -81,11 +81,11 @@ Highlights:
 
 **Known issues**
 
-- `models/throughput_model.joblib` was saved with a newer pandas than some installs have. If it cannot be loaded the
-  app retrains from `data/reference_cluster.csv` at start-up (several minutes). Fix: retrain with
-  `python -m cds.ml.train` in your environment; pinning package versions is on the plan.
-- The script that produced the grouped hardware-counter files and the LL_COUPLING recovery job (7848) still need to be
-  copied from the cluster into `scripts/cluster/`.
+- The saved model must be loaded with the pandas and scikit-learn versions pinned in `requirements.txt`. With other
+  versions the app retrains from `data/reference_cluster.csv` at start-up (several minutes) instead of failing.
+- The exact job scripts behind the grouped hardware-counter files and the LL_COUPLING recovery job (7848) are not in
+  this repository. `scripts/cluster/run_perf_experiment.sh` is the closest template (same benchmark and `perf` events,
+  one row per run instead of three event groups).
 
 **Next:** hash tables and skip lists, more list sizes, `perf record` hotspots, NUMA/uncore counters. Details and owners
 are in [PLAN.md](PLAN.md); the history is in [LOG.md](LOG.md).

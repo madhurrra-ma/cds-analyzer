@@ -1,0 +1,8 @@
+# Everything the app needs, plus tools for development:
+#   pytest      test suite (python -m pytest tests)
+#   shap        cross-checks the tool's own exact SHAP values in the tests
+#   matplotlib  evaluation plots when retraining from the command line (python -m cds.ml.train)
+-r requirements.txt
+pytest==9.2.0
+shap==0.54.1
+matplotlib==3.11.2

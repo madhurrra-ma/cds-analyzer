@@ -1,6 +1,6 @@
 # Throughput model: evaluation
 
-- Trained: 2026-11-22T05:32:49 on 1,512 configurations (data fingerprint `d46c8c7972f3d9b8`)
+- Trained: 2026-11-29T20:34:22 on 1,512 configurations (data fingerprint `d46c8c7972f3d9b8`)
 - Selected model: **Ridge + gradient boosting, Model B (identity + properties)**
 - Target: log(throughput in Mops/s). Inputs: algorithm, list size, threads, workload, update rate.
 - Error measure: *typical error factor* = median of max(predicted/measured, measured/predicted). 1.10 means a typical prediction is within 10 %.

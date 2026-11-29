@@ -24,3 +24,6 @@ models/backup_*/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Streamlit secrets (API keys when running locally)
+.streamlit/secrets.toml

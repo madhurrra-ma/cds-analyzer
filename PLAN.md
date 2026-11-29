@@ -23,10 +23,9 @@ and evidence-checked explanations of bottlenecks, demonstrated on six ASCYLIB-Cp
 - [x] Final poster (`docs/talks/completion_poster.pdf`) and repository in Turing House format
 
 ## Housekeeping (small, good first tasks)
-- [ ] Retrain and save the model with the current pandas / scikit-learn, and pin versions in `requirements.txt` — unassigned 🙋
-- [ ] Copy the grouped-perf job script and the LL_COUPLING recovery script (job 7848) from the cluster into `scripts/cluster/` — @madhurrra-ma
-- [ ] Add the ASCYLIB-Cpp build commands (including `-DNO_SET_CPU`) to `docs/` — unassigned 🙋
-- [ ] Add screenshots of each app section to `docs/demos/` — unassigned 🙋
+- [x] Retrain and save the model with the current pandas / scikit-learn, and pin versions in `requirements.txt` — @madhurrra-ma
+- [x] Deploy the web tool and add screenshots of each app section to `docs/demos/` — @madhurrra-ma
+- [ ] Write a grouped-`perf` collection script (three event groups per run) matching the bundled hardware-counter format; the original job scripts are not available — unassigned 🙋
 - [ ] Make the app tests independent of model retraining time (`tests/test_app.py`) — unassigned 🙋
 
 ## Stretch / Ideas

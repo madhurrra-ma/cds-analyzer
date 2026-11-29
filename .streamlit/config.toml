@@ -1,0 +1,10 @@
+[server]
+# Largest CSV that can be uploaded, in MB
+maxUploadSize = 50
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#0f7c80"

@@ -1,14 +1,11 @@
-streamlit>=1.40
-pandas>=2.0
-numpy
-plotly>=5.20
-scikit-learn>=1.5
-joblib
+# Packages the web app needs. Versions are pinned because the saved model
+# (models/throughput_model.joblib) must be loaded with the same pandas and scikit-learn that saved it.
+streamlit==1.67.0
+pandas==2.2.3
+numpy==2.2.2
+plotly==7.1.0
+scikit-learn==1.9.1
+joblib==1.6.0
 # AI explanation section (the rest of the app works without it): Google Gemini
-google-genai>=1.0
-# evaluation plots when retraining from the command line
-matplotlib
-# optional: tests (shap is used only to cross-check the SHAP values)
-pytest
-shap
-# optional REST API: see requirements-api.txt
+google-genai==3.6.1
+# Tests, SHAP cross-check and evaluation plots: requirements-dev.txt. Optional REST API: requirements-api.txt.

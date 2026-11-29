@@ -8,8 +8,10 @@ Tag event entries with [LAUNCH], [MIDPOINT], or [COMPLETION].
 - AI explanation now uses Google Gemini only; the second provider was removed to keep one supported setup.
 - Found that the saved model cannot be loaded with older pandas versions; the app falls back to retraining at start-up.
   Pinning versions is on PLAN.md.
-- Checked which cluster scripts are in the repo: `run_full_experiment.sh` matches the throughput dataset; the grouped
-  `perf` script and the LL_COUPLING recovery job still need to be copied from the cluster (PLAN.md).
+- Checked which cluster scripts are in the repo: `run_full_experiment.sh` matches the throughput dataset; the original
+  grouped-`perf` job script and the LL_COUPLING recovery job are not available, so `run_perf_experiment.sh` is kept as the template.
+- Retrained the model with the installed packages and pinned versions in `requirements.txt` so the saved model loads
+  everywhere; test-only packages moved to `requirements-dev.txt`. Deployed the web tool on Streamlit Community Cloud.
 
 ## 2026-11-22
 - Model retrained and saved: Ridge + gradient boosting, Model B (identity + 9 verified algorithm properties), chosen on
