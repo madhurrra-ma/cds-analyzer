@@ -125,7 +125,7 @@ def client():
 
 
 def test_api_health_never_returns_the_key(client, monkeypatch):
-    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-secret-value-123456")
+    monkeypatch.setenv("GEMINI_API_KEY", "AIza-secret-value-123456")
     r = client.get("/api/health").json()
     assert r["llm_configured"] is True and "secret" not in str(r)
 
@@ -139,14 +139,17 @@ def test_api_predict_and_validation_errors(client):
     assert client.post("/api/predict", json=dict(algorithm="LL_LAZY", initial_size=64, threads=1, update_rate=150)).status_code == 422
 
 
-def test_api_explain_dry_run_and_missing_key(client, monkeypatch):
+def test_api_explain_dry_run_and_missing_key(client, monkeypatch, tmp_path):
     req = {"data": "sample", "condition": {"initial_size": 1024, "workload": 0, "update_rate": 40}, "focus": ["LL_LAZY", "LL_COUPLING"],
            "prediction": dict(algorithm="LL_LAZY", initial_size=1024, threads=8, workload=0, update_rate=40), "dry_run": True}
     r = client.post("/api/explain", json=req).json()
     kinds = {i["kind"] for i in r["evidence"]}
     assert {"MEASURED", "PREDICTED", "SOURCE-FACT", "RULE"} <= kinds
     assert any("Algorithm comparison requested" in i["title"] for i in r["evidence"])
-    monkeypatch.setenv("ANTHROPIC_API_KEY", "")
+    from cds.llm import config
+    for k in ("GEMINI_API_KEY", "GOOGLE_API_KEY"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setattr(config, "ROOT", tmp_path)   # never read the developer's real .env
     assert client.post("/api/explain", json={**req, "dry_run": False}).status_code == 503
     csv = base64.b64encode((ROOT / "data" / "sample_laptop_perf.csv").read_bytes()).decode()
     up = client.post("/api/explain", json={**req, "csv_files": [{"name": "mine.csv", "content_base64": csv}]})

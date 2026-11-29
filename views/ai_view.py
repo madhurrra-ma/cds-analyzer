@@ -32,7 +32,7 @@ def build_evidence(ctx: dict, include_model: bool, include_prediction: bool, foc
 
 
 def render(ctx: dict) -> None:
-    st.caption("**LLM-generated interpretation**: text here is written by a language model (Gemini or Claude) from evidence the tool already computed. It can be wrong. "
+    st.caption("**LLM-generated interpretation**: text here is written by a language model (Google Gemini) from evidence the tool already computed. It can be wrong. "
                "Every statement must cite an evidence item and carry a MEASURED, PREDICTED or HYPOTHESIS label; the backend checks this.")
     s = config.settings()
     if s["configured"]:
@@ -40,13 +40,13 @@ def render(ctx: dict) -> None:
     else:
         st.info(f"No API key is configured, so explanations cannot be generated yet. Everything else in the app works without it.\n\n"
                 f"To enable Gemini: create a key at aistudio.google.com (Get API key), copy `.env.example` to `.env` next to "
-                f"`app.py`, put the key after `GEMINI_API_KEY=`, and restart the app. (For Claude use `ANTHROPIC_API_KEY=` instead.)")
+                f"`app.py`, put the key after `GEMINI_API_KEY=`, and restart the app.")
         es = config.env_file_status()
         if not es["exists"]:
             other = [f for f in es["files_nearby"] if f != ".env.example"]
             st.warning(f"No file named `.env` was found in `{config.ROOT}` (the folder with app.py)."
                        + (f" Found instead: {', '.join(other)}. Windows may have saved it as `.env.txt`; rename it to `.env`." if other else ""))
-        elif not any(n in es["names"] for n in ("GEMINI_API_KEY", "GOOGLE_API_KEY", "ANTHROPIC_API_KEY")):
+        elif not any(n in es["names"] for n in ("GEMINI_API_KEY", "GOOGLE_API_KEY")):
             st.warning("`.env` was found but contains no `GEMINI_API_KEY=` line. Variable names found: "
                        + (", ".join(f"`{n}`" for n in es["names"]) or "none") + ".")
         elif es["placeholder"]:

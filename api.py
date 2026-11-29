@@ -3,7 +3,7 @@
 Run:   uvicorn api:app --port 8000          (docs at http://localhost:8000/docs)
 Needs: pip install -r requirements-api.txt
 
-The Anthropic key is read from the server's environment or .env and is never returned by any endpoint.
+The Gemini API key is read from the server's environment or .env and is never returned by any endpoint.
 """
 from __future__ import annotations
 

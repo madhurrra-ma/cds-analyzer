@@ -1,11 +1,7 @@
 """Settings for the explanation feature, read from environment variables or a .env file.
 
-Two providers are supported:
-  gemini     Google Gemini   key in GEMINI_API_KEY (or GOOGLE_API_KEY)   default model gemini-flash-latest
-  anthropic  Anthropic Claude key in ANTHROPIC_API_KEY                   default model claude-fable-5-2
-
-CDS_LLM_PROVIDER chooses explicitly. If it is not set, Gemini is used when a Gemini key exists, otherwise Claude.
-The key is read on the server side only and is never written to the page, logs or reports.
+Provider: Google Gemini. Key in GEMINI_API_KEY (or GOOGLE_API_KEY); default model gemini-flash-latest,
+changed with CDS_LLM_MODEL. The key is read on the server side only and is never written to the page, logs or reports.
 """
 from __future__ import annotations
 
@@ -17,11 +13,8 @@ ROOT = Path(__file__).resolve().parents[2]
 PROVIDERS = {
     "gemini": {"name": "Google Gemini", "keys": ["GEMINI_API_KEY", "GOOGLE_API_KEY"], "model": "gemini-flash-latest",
                "console": "aistudio.google.com (Get API key)", "package": "google-genai", "max_tokens": 8000},
-    "anthropic": {"name": "Anthropic Claude", "keys": ["ANTHROPIC_API_KEY"], "model": "claude-fable-5-2",
-                  "console": "console.anthropic.com (Settings → API keys)", "package": "anthropic", "max_tokens": 2500},
 }
 DEFAULT_PROVIDER = "gemini"
-# Kept for code that refers to a single key name: the key of the active provider.
 KEY_NAME = PROVIDERS[DEFAULT_PROVIDER]["keys"][0]
 
 
@@ -79,9 +72,7 @@ def _key(provider: str) -> tuple[str, str]:
 
 def settings() -> dict:
     load_env_file()
-    provider = os.environ.get("CDS_LLM_PROVIDER", "").strip().lower()
-    if provider not in PROVIDERS:
-        provider = "gemini" if _key("gemini")[1] else ("anthropic" if _key("anthropic")[1] else DEFAULT_PROVIDER)
+    provider = DEFAULT_PROVIDER
     p = PROVIDERS[provider]
     key_name, key = _key(provider)
     try:

@@ -35,8 +35,11 @@ def test_prediction_changes_with_inputs_and_flags_extrapolation(app):
     assert any("extrapolating" in w.value for w in app.warning)
 
 
-def test_explanation_is_disabled_without_a_key(app, monkeypatch):
-    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+def test_explanation_is_disabled_without_a_key(app, monkeypatch, tmp_path):
+    from cds.llm import config
+    for k in ("GEMINI_API_KEY", "GOOGLE_API_KEY"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setattr(config, "ROOT", tmp_path)   # never read the developer's real .env
     app.run()
     assert any("No API key is configured" in i.value for i in app.info)
     button = next(b for b in app.button if b.label == "Generate explanation")

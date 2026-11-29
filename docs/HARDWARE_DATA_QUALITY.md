@@ -111,7 +111,7 @@ What this enables, using the parts of the app that already exist:
 | Hardware tab with cluster data | IPC, LLC misses/op, branch misses/op and miss rates by thread count, size and update rate |
 | Scaling decomposition | Growth of cycles/op split into extra instructions (retries, spinning) and lower IPC (stalls) |
 | Rule-based findings | The existing cache-miss and IPC rules, now on cluster data |
-| Claude evidence | Cluster counters as MEASURED items next to throughput, SHAP and verified properties |
+| AI explanation evidence | Cluster counters as MEASURED items next to throughput, SHAP and verified properties |
 | ML, later | Counters as **targets** (predict IPC or misses/op for an untested configuration) and for unsupervised grouping into regimes. Not as inputs for throughput prediction: they are measured in the same run, so they do not exist for an untested configuration |
 
 ## 6. Summary

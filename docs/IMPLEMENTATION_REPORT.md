@@ -7,7 +7,7 @@ commands in the README regenerates them.
 ## Phase 1 — Audit
 
 Starting point: a Streamlit app (`app.py`, `views/`) over an analysis core (`cds/`), a Ridge + gradient-boosting
-throughput model with per-kind error bands, exact Shapley values over the five raw inputs, and a Claude explanation
+throughput model with per-kind error bands, exact Shapley values over the five raw inputs, and an AI (Gemini) explanation
 module with basic citation checks.
 
 Gaps found and addressed:
@@ -18,7 +18,7 @@ Gaps found and addressed:
 | Model A vs B | Not tested | Same architecture and folds, five feature sets, paired bootstrap, two ablations |
 | Intervals | Empirical quantiles, coverage checked for one kind only | Split-conformal with finite-sample correction, measured coverage for every kind |
 | SHAP | Over raw inputs, through the full pipeline | Over the deployed model's engineered features, grouped and per property, cross-checked against `shap` |
-| Claude | Citations checked | Citations, numbers, file:line references, labels, structure; ok / flagged / rejected; cache; perf parsing |
+| AI explanation | Citations checked | Citations, numbers, file:line references, labels, structure; ok / flagged / rejected; cache; perf parsing |
 | Hardware | 8 perf events | 20 counters accepted, derived rates, metric status table, extended collection script |
 | Backend | Page only | Shared `cds/service.py`, optional FastAPI `api.py` |
 
@@ -101,7 +101,7 @@ identity 0.52, threads 0.48, update rate 0.30, algorithmic properties 0.24, work
 
 Model artifacts: the previous model is in `models/backup_20261122-052042/`; every future save backs up automatically.
 
-## Phase 5 — Claude explanation module
+## Phase 5 — AI explanation module (Gemini)
 
 Files: `cds/llm/evidence.py`, `cds/llm/explain.py`, `cds/perfparse.py`, `cds/service.py`, `api.py`.
 
@@ -145,7 +145,7 @@ and a headless run of the whole page. A browser walkthrough of every section sho
 
 | Item | What is needed |
 |---|---|
-| Live Claude explanations | An Anthropic API key in `.env` |
+| Live AI explanations | A Gemini API key in `.env` |
 | Hardware counters on the cluster | Run the generated script with perf on PARAM Ananta; check `perf_event_paranoid` |
 | Extended PMU metrics | Collector output with ref-cycles, LLC, Top-Down or memory events (the tool accepts them already) |
 | Uncore / NUMA / memory controller | Root or `perf_event_paranoid <= 0`; not implemented |

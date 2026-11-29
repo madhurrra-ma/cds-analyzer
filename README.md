@@ -6,7 +6,7 @@ Upload ASCYLIB-Cpp benchmark CSV files and get:
   comparison with the Param Ananta cluster reference, and rule-based findings. Fixed formulas and rules; no AI.
 - **B · ML predictions** – Ridge regression + gradient boosting (Model B, with verified algorithmic properties) predicts
   throughput, with a split-conformal interval, its *measured* coverage, a training-data coverage check, and exact SHAP values.
-- **C · AI explanation** – Claude (Anthropic API) reads numbered evidence the tool computed and writes an explanation
+- **C · AI explanation** – Google Gemini reads numbered evidence the tool computed and writes an explanation
   labelled MEASURED / PREDICTED / HYPOTHESIS. The backend validates every citation, number and file:line reference and
   flags or rejects the answer. Optional; needs an API key.
 - **D · Report** – everything above in one document (HTML or Markdown), each part labelled by where it comes from.
@@ -79,14 +79,13 @@ print(predict.predict(model, query))                          # prediction, inte
 print(predict.explain(model, query.iloc[0].to_dict(), detail=True))   # SHAP by group and by property
 ```
 
-## The AI explanation (optional): Google Gemini or Claude
+## The AI explanation (optional): Google Gemini
 
 1. Create a Gemini key at https://aistudio.google.com ("Get API key" → "Create API key").
 2. Copy `.env.example` to `.env` in this folder and put the key after `GEMINI_API_KEY=`.
 3. Restart the app.
 
-For Claude instead, set `ANTHROPIC_API_KEY=` and leave the Gemini line empty. `CDS_LLM_PROVIDER` forces one provider
-when both keys are present; `CDS_LLM_MODEL` selects the model (Gemini default: `gemini-flash-latest`).
+`CDS_LLM_MODEL` selects the Gemini model (default: `gemini-flash-latest`).
 
 The key is read by the Python process only; it is never shown on the page, returned by the API or written to reports.
 Without a key the section explains how to enable it and the rest of the app works normally. Identical requests are
@@ -110,7 +109,7 @@ uvicorn api:app --port 8000
 ```
 
 Endpoints (interactive docs at http://localhost:8000/docs): `GET /api/health`, `POST /api/predict`,
-`POST /api/explain` (with `"dry_run": true` it returns the evidence without calling Claude).
+`POST /api/explain` (with `"dry_run": true` it returns the evidence without calling Gemini).
 
 ## PARAM Ananta hardware-counter dataset
 
@@ -140,7 +139,7 @@ API: `GET /api/hardware`, `GET /api/datasets/cluster_hw/validation`; `POST /api/
 - `data/` – cluster reference (4,536 runs) and a laptop sample with `perf stat` counters (1,260 runs).
 - `models/` – saved model and its evaluation.
 - `scripts/` – the scripts that produced the bundled data.
-- `tests/` – `python -m pytest` (77 tests, about three minutes; one contacts the Anthropic API with an invalid key).
+- `tests/` – `python -m pytest` (about 80 tests, several minutes; one contacts the Gemini API with an invalid key).
 
 ## Not built, or needs data or permissions
 
@@ -148,5 +147,5 @@ See `docs/IMPLEMENTATION_REPORT.md` for the full list. In short:
 
 - Extended PMU metrics (ref-cycles, LLC, Top-Down, memory loads/stores): accepted and analysed, but untested on real data.
 - Uncore / memory-controller / NUMA counters: not implemented; usually need root access on the cluster.
-- Static analysis of source code: none. Uploaded code goes to Claude with line numbers, and its line references are checked.
+- Static analysis of source code: none. Uploaded code goes to Gemini with line numbers, and its line references are checked.
 - A bottleneck classifier: not trained; there is no labelled bottleneck data.

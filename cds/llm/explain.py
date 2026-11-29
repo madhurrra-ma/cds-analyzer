@@ -1,4 +1,4 @@
-"""Ask a language model (Google Gemini or Anthropic Claude) for an evidence-based explanation, then validate the answer.
+"""Ask a language model (Google Gemini) for an evidence-based explanation, then validate the answer.
 
 Validation (all mechanical, done in Python after the API call):
   1. Citations: every [E#] must exist in the evidence pack. Unknown ids are marked in the displayed text.
@@ -197,7 +197,7 @@ def check(text: str, items: list[dict]) -> list[str]:
 
 # ----------------------------------------------------------------------------- API call
 def cache_key(items: list[dict], question: str | None, s: dict) -> str:
-    payload = json.dumps({"p": s.get("provider", "anthropic"), "m": s["model"], "t": s["max_tokens"], "sys": SYSTEM_PROMPT,
+    payload = json.dumps({"p": s.get("provider", "gemini"), "m": s["model"], "t": s["max_tokens"], "sys": SYSTEM_PROMPT,
                           "u": user_prompt(items, question)}, sort_keys=True)
     return hashlib.sha256(payload.encode()).hexdigest()
 
@@ -206,34 +206,6 @@ class _CallFailed(Exception):
     def __init__(self, kind: str, message: str):
         super().__init__(message)
         self.kind, self.message = kind, message
-
-
-def _anthropic_call(client, s: dict, prompt: str, errors=None) -> dict:
-    try:
-        resp = client.messages.create(model=s["model"], max_tokens=s["max_tokens"], system=SYSTEM_PROMPT,
-                                      messages=[{"role": "user", "content": prompt}])
-    except Exception as e:  # mapped to a plain message; the key is never included
-        status = getattr(e, "status_code", None)
-        key = s.get("key_name", "ANTHROPIC_API_KEY")
-        if errors and isinstance(e, errors.AuthenticationError):
-            raise _CallFailed("auth", f"The API rejected the key. Check {key} in your .env file.")
-        if errors and isinstance(e, errors.PermissionDeniedError):
-            raise _CallFailed("auth", "The key is valid but not allowed to use this model. Check your plan or set CDS_LLM_MODEL.")
-        if errors and isinstance(e, errors.NotFoundError):
-            raise _CallFailed("model", f"Model '{s['model']}' was not found. Set CDS_LLM_MODEL to a model your account can use.")
-        if errors and isinstance(e, errors.RateLimitError):
-            raise _CallFailed("rate_limit", "The API rate limit was reached, after three automatic retries. Wait a minute and try again.")
-        if errors and isinstance(e, errors.APIConnectionError):
-            raise _CallFailed("connection", "Could not reach the API. Check the internet connection and try again.")
-        if status in (500, 502, 503, 504, 529):
-            raise _CallFailed("overloaded", "The API is temporarily unavailable or overloaded. Try again shortly.")
-        if status == 400:
-            raise _CallFailed("bad_request", "The API rejected the request (often: no credit on the account, or the evidence is too long).")
-        raise _CallFailed("api", f"The API call failed ({type(e).__name__}).")
-    text = "".join(getattr(b, "text", "") for b in getattr(resp, "content", []) if getattr(b, "type", "text") == "text").strip()
-    usage = getattr(resp, "usage", None)
-    return {"text": text, "truncated": getattr(resp, "stop_reason", None) == "max_tokens", "model": getattr(resp, "model", s["model"]),
-            "usage": {"input_tokens": getattr(usage, "input_tokens", None), "output_tokens": getattr(usage, "output_tokens", None)}}
 
 
 def _gemini_models(client) -> list[str]:
@@ -299,10 +271,9 @@ def _gemini_call(client, s: dict, prompt: str, types=None) -> dict:
 def explain(items: list[dict], question: str | None = None, *, client=None, settings: dict | None = None,
             use_cache: bool = True) -> dict:
     """Returns {"ok": True, "text", "display_text", "status", "warnings", "model", "usage", "cached", ...}
-    or {"ok": False, "kind", "message"}. `client` can be injected for tests (Anthropic-style `messages.create`
-    or Gemini-style `models.generate_content`)."""
+    or {"ok": False, "kind", "message"}. `client` can be injected for tests (Gemini-style `models.generate_content`)."""
     s = settings or config.settings()
-    provider = s.get("provider", "anthropic")
+    provider = s.get("provider", "gemini")
     key = cache_key(items, question, s)
     if use_cache and key in _CACHE:
         return {**_CACHE[key], "cached": True}
@@ -310,26 +281,18 @@ def explain(items: list[dict], question: str | None = None, *, client=None, sett
     t0 = time.time()
     try:
         if client is not None:
-            out = _gemini_call(client, s, prompt) if hasattr(client, "models") and not hasattr(client, "messages") \
-                else _anthropic_call(client, s, prompt)
+            out = _gemini_call(client, s, prompt)
         else:
             if not s["configured"]:
                 return {"ok": False, "kind": "not_configured",
                         "message": f"No API key is configured. Set {s.get('key_name', config.KEY_NAME)} in a .env file (see .env.example) "
                                    "and restart the app."}
-            if provider == "gemini":
-                try:
-                    from google import genai
-                    from google.genai import types
-                except ImportError:
-                    return {"ok": False, "kind": "sdk_missing", "message": "The 'google-genai' package is not installed. Run: pip install google-genai"}
-                out = _gemini_call(genai.Client(api_key=s["api_key"]), s, prompt, types)
-            else:
-                try:
-                    import anthropic
-                except ImportError:
-                    return {"ok": False, "kind": "sdk_missing", "message": "The 'anthropic' package is not installed. Run: pip install anthropic"}
-                out = _anthropic_call(anthropic.Anthropic(api_key=s["api_key"], max_retries=3, timeout=180.0), s, prompt, anthropic)
+            try:
+                from google import genai
+                from google.genai import types
+            except ImportError:
+                return {"ok": False, "kind": "sdk_missing", "message": "The 'google-genai' package is not installed. Run: pip install google-genai"}
+            out = _gemini_call(genai.Client(api_key=s["api_key"]), s, prompt, types)
     except _CallFailed as f:
         return {"ok": False, "kind": f.kind, "message": f.message}
 
