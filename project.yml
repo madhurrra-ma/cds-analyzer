@@ -1,0 +1,20 @@
+# Read by the Turing House dashboard. Keep it up to date.
+name: "CDS Analyzer: AI-Assisted Performance Characterization of Concurrent Data Structures"
+status: completed   # proposed | launched | in-progress | mid-review | completed | paused | archived
+maintainers: [madhurrra-ma, Lavanya Gupta]
+mentor: Prof. Ajay Singh
+repo: https://github.com/madhurrra-ma/cds-analyzer
+
+phases:
+  launch:
+    date: null     # YYYY-MM-DD
+    slides: null
+    insta: null
+  midpoint:
+    date: null
+    slides: docs/talks/midpoint_poster.pdf
+    insta: null
+  completion:
+    date: 2026-11-30
+    slides: docs/talks/completion_poster.pdf
+    insta: null
