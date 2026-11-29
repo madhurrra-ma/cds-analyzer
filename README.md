@@ -184,5 +184,3 @@ Rebuild and validate with `python -m cds.hwdata`. Details: [docs/HW_DATASET.md](
 - Static analysis of source code: none. Uploaded code goes to Gemini with line numbers, and its line references are checked.
 - A bottleneck classifier: not trained; there is no labelled bottleneck data.
 
----
-Part of the [Turing House Community](https://github.com/turing-house-community), IITGN CSE.
