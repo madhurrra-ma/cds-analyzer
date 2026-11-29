@@ -1,0 +1,102 @@
+{
+ "cluster": "PARAM Ananta, IIT Gandhinagar",
+ "nodes": {
+  "node1": {
+   "model": "INTEL(R) XEON(R) GOLD 6548Y+",
+   "vendor": "GenuineIntel",
+   "architecture": "x86_64",
+   "cpu_family": 6,
+   "cpu_model": 207,
+   "logical_cpus": 128,
+   "threads_per_core": 2,
+   "cores_per_socket": 32,
+   "sockets": 2,
+   "physical_cores": 64,
+   "numa_nodes": 2,
+   "numa_cpus": {
+    "node0": "0-31,64-95",
+    "node1": "32-63,96-127"
+   },
+   "l1d_kb_per_core": 48,
+   "l1i_kb_per_core": 32,
+   "l2_kb_per_core": 2048,
+   "l3_kb_per_socket": 61440,
+   "reported_max_mhz": 2501.0,
+   "flags_of_interest": [
+    "avx512f",
+    "amx_tile",
+    "waitpkg",
+    "cat_l3",
+    "mba"
+   ],
+   "source": "cluster_hw/raw/original_upload/lscpu_LL_PUGH_node1.txt"
+  },
+  "node2": {
+   "model": "INTEL(R) XEON(R) GOLD 6548Y+",
+   "vendor": "GenuineIntel",
+   "architecture": "x86_64",
+   "cpu_family": 6,
+   "cpu_model": 207,
+   "logical_cpus": 128,
+   "threads_per_core": 2,
+   "cores_per_socket": 32,
+   "sockets": 2,
+   "physical_cores": 64,
+   "numa_nodes": 2,
+   "numa_cpus": {
+    "node0": "0-31,64-95",
+    "node1": "32-63,96-127"
+   },
+   "l1d_kb_per_core": 48,
+   "l1i_kb_per_core": 32,
+   "l2_kb_per_core": 2048,
+   "l3_kb_per_socket": 61440,
+   "reported_max_mhz": 2501.0,
+   "flags_of_interest": [
+    "avx512f",
+    "amx_tile",
+    "waitpkg",
+    "cat_l3",
+    "mba"
+   ],
+   "source": "cluster_hw/raw/original_upload/lscpu_LL_COUPLING_node2.txt"
+  }
+ },
+ "runs": {
+  "LL_COUPLING": {
+   "job_id": 7848,
+   "node": "node2",
+   "affinity": "ASCYLIB internal pinning disabled (-DNO_SET_CPU); srun --cpu-bind=cores"
+  },
+  "LL_HARRIS_OPT": {
+   "job_id": 7812,
+   "node": "node1",
+   "affinity": "default build (ASCYLIB sets thread affinity unless NO_SET_CPU); srun --cpu-bind=cores"
+  },
+  "LL_LAZY": {
+   "job_id": 7769,
+   "node": "node2",
+   "affinity": "default build (ASCYLIB sets thread affinity unless NO_SET_CPU); srun --cpu-bind=cores"
+  },
+  "LL_OPTIK": {
+   "job_id": 7817,
+   "node": "node1",
+   "affinity": "default build (ASCYLIB sets thread affinity unless NO_SET_CPU); srun --cpu-bind=cores"
+  },
+  "LL_OPTIK_GL": {
+   "job_id": 7813,
+   "node": "node1",
+   "affinity": "default build (ASCYLIB sets thread affinity unless NO_SET_CPU); srun --cpu-bind=cores"
+  },
+  "LL_PUGH": {
+   "job_id": 7768,
+   "node": "node1",
+   "affinity": "default build (ASCYLIB sets thread affinity unless NO_SET_CPU); srun --cpu-bind=cores"
+  }
+ },
+ "notes": [
+  "cache-references / cache-misses are last-level-cache events on this processor.",
+  "Observed core clock under load is about 4.1 GHz (cycles per thread per second); lscpu reports 2501 MHz, which is the base frequency, not the turbo frequency.",
+  "Each measurement group was collected in a separate execution of the benchmark."
+ ]
+}

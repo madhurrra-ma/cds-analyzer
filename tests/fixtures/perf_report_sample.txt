@@ -1,0 +1,16 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+# Samples: 16K of event 'cycles:u'
+# Event count (approx.): 12684511234
+#
+# Overhead  Command      Shared Object        Symbol
+# ........  ...........  ...................  ..............................................
+#
+    41.27%  test_search  test_search          [.] LinkedListLazy<unsigned long, unsigned long>::search
+    22.08%  test_search  test_search          [.] LinkedListLazy<unsigned long, unsigned long>::insert
+    12.51%  test_search  test_search          [.] tas_lock
+     6.10%  test_search  libc.so.6            [.] _int_malloc
+     4.02%  test_search  test_search          [.] ssmem_free
+     2.40%  test_search  [kernel.kallsyms]    [k] native_queued_spin_lock_slowpath
+     1.15%  test_search  test_search          [.] test_loop
+     0.80%  test_search  libc.so.6            [.] free

@@ -1,0 +1,12 @@
+ Performance counter stats for './bin/test_search -a LL_LAZY -n 8 -i 1024 -r 2048 -u 40 -w 0 -d 4000':
+
+     5,166,617,297      cycles:u
+     5,811,215,141      instructions:u            #    1.12  insn per cycle
+        19,987,898      cache-references:u
+         3,619,357      cache-misses:u            #   18.11 % of all cache refs
+       940,826,373      branches:u
+        42,882,582      branch-misses:u           #    4.56% of all branches
+     <not supported>      context-switches:u
+                 0      cpu-migrations:u
+
+       4.012345678 seconds time elapsed

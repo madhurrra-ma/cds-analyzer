@@ -1,0 +1,15 @@
+streamlit>=1.40
+pandas>=2.0
+numpy
+plotly>=5.20
+scikit-learn>=1.5
+joblib
+# AI explanation section (the rest of the app works without it): Gemini, or Claude
+google-genai>=1.0
+anthropic>=0.40
+# evaluation plots when retraining from the command line
+matplotlib
+# optional: tests (shap is used only to cross-check the SHAP values)
+pytest
+shap
+# optional REST API: see requirements-api.txt

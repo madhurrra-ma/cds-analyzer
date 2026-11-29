@@ -1,0 +1,36 @@
+{
+  "description": "PARAM Ananta (IIT Gandhinagar) hardware-counter benchmarks of six ASCYLIB-Cpp linked lists. Raw files are kept exactly as received; the final dataset is built by cds/hwdata.py.",
+  "measurement_key": ["algorithm", "initial_size", "threads", "workload", "update_rate", "rep", "measurement_group"],
+  "base": [
+    "raw/original_upload/benchmark_results_LL_COUPLING.csv",
+    "raw/original_upload/benchmark_results_LL_HARRIS_OPT.csv",
+    "raw/original_upload/benchmark_results_LL_LAZY.csv",
+    "raw/original_upload/benchmark_results_LL_OPTIK.csv",
+    "raw/original_upload/benchmark_results_LL_OPTIK_GL.csv",
+    "raw/original_upload/benchmark_results_LL_PUGH.csv"
+  ],
+  "replacements": [
+    {
+      "algorithm": "LL_COUPLING",
+      "file": "raw/coupling_recovery_job7848/benchmark_results_LL_COUPLING.csv",
+      "replaces_job_id": 7789,
+      "job_id": 7848,
+      "node": "node2",
+      "build_flags": "-DNO_SET_CPU",
+      "reason": "Job 7789 collapsed at 2+ threads (931 runs printed 0 Mops/s; cycles per thread per second about 2 GHz instead of 4.1 GHz, i.e. threads were not running concurrently). The recovery run reproduces the reference throughput."
+    }
+  ],
+  "runs": {
+    "LL_COUPLING": {"job_id": 7848, "node": "node2", "affinity": "ASCYLIB internal pinning disabled (-DNO_SET_CPU); srun --cpu-bind=cores"},
+    "LL_HARRIS_OPT": {"job_id": 7812, "node": "node1", "affinity": "default build (ASCYLIB sets thread affinity unless NO_SET_CPU); srun --cpu-bind=cores"},
+    "LL_LAZY": {"job_id": 7769, "node": "node2", "affinity": "default build (ASCYLIB sets thread affinity unless NO_SET_CPU); srun --cpu-bind=cores"},
+    "LL_OPTIK": {"job_id": 7817, "node": "node1", "affinity": "default build (ASCYLIB sets thread affinity unless NO_SET_CPU); srun --cpu-bind=cores"},
+    "LL_OPTIK_GL": {"job_id": 7813, "node": "node1", "affinity": "default build (ASCYLIB sets thread affinity unless NO_SET_CPU); srun --cpu-bind=cores"},
+    "LL_PUGH": {"job_id": 7768, "node": "node1", "affinity": "default build (ASCYLIB sets thread affinity unless NO_SET_CPU); srun --cpu-bind=cores"}
+  },
+  "lscpu": {
+    "node1": "raw/original_upload/lscpu_LL_PUGH_node1.txt",
+    "node2": "raw/original_upload/lscpu_LL_COUPLING_node2.txt"
+  },
+  "expected": {"algorithms": 6, "configurations": 1512, "algorithm_config_rep": 4536, "records": 13608, "records_per_algorithm": 2268}
+}

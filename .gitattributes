@@ -1,0 +1,4 @@
+# Keep every text file with LF line endings (shell scripts must run on Linux; data files stay byte-identical)
+* text=auto eol=lf
+*.joblib binary
+*.png binary

@@ -1,0 +1,26 @@
+# Secrets: API keys live here, never commit
+.env
+.env.*
+!.env.example
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Models trained from uploads, and automatic backups of the saved model
+models/user_model*
+models/backup_*/
+
+# Old duplicate copy of the project kept inside this folder
+/cds-analyzer/
+
+# Editor, OS and tool files
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
