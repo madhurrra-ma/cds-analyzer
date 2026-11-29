@@ -8,6 +8,8 @@ Tag event entries with [LAUNCH], [MIDPOINT], or [COMPLETION].
 - AI explanation now uses Google Gemini only; the second provider was removed to keep one supported setup.
 - Found that the saved model cannot be loaded with older pandas versions; the app falls back to retraining at start-up.
   Pinning versions is on PLAN.md.
+- Checked which cluster scripts are in the repo: `run_full_experiment.sh` matches the throughput dataset; the grouped
+  `perf` script and the LL_COUPLING recovery job still need to be copied from the cluster (PLAN.md).
 
 ## 2026-11-22
 - Model retrained and saved: Ridge + gradient boosting, Model B (identity + 9 verified algorithm properties), chosen on
