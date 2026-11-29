@@ -14,4 +14,5 @@ Everything that helps people understand and learn from this project.
 - [talks/midpoint_poster.pdf](talks/midpoint_poster.pdf) — mid-review poster (Random Forest model, throughput only)
 - [talks/completion_poster.pdf](talks/completion_poster.pdf) — final poster (hardware counters, final model, web tool)
 - [demos/completion_poster_preview.png](demos/completion_poster_preview.png) — preview image of the final poster
+- `demos/completion_app_*.jpg` — screenshots of each section of the live app (https://cds-analyzer.streamlit.app)
 - Model evaluation: [../models/throughput_model.EVALUATION.md](../models/throughput_model.EVALUATION.md)

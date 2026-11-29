@@ -16,15 +16,16 @@
   .poster { width: 594mm; height: 841mm; padding: 26px 30px; display: flex; flex-direction: column; gap: 20px; }
 
   /* header */
-  header { background: var(--navy); color: #fff; border-radius: 6px; display: grid; grid-template-columns: 230px 1fr 230px;
+  header { background: var(--navy); color: #fff; border-radius: 6px; display: grid; grid-template-columns: 230px 1fr 420px;
            align-items: center; padding: 22px 34px; gap: 24px; }
   header .logo { width: 200px; height: 200px; border-radius: 50%; background: #fff; padding: 8px; }
   header h1 { font-size: 54px; line-height: 1.12; text-align: center; font-weight: 700; letter-spacing: -0.3px; }
   header .sub { text-align: center; font-size: 30px; color: #8fd3d6; font-style: italic; margin-top: 8px; }
   header .authors { text-align: center; font-size: 27px; font-weight: 700; font-style: italic; margin-top: 10px; }
   header .aff { text-align: center; font-size: 19px; color: #c9d6ea; font-style: italic; margin-top: 4px; }
-  header .qr { justify-self: end; text-align: center; background: #fff; border-radius: 8px; padding: 12px 12px 8px; color: var(--navy); width: 210px; }
-  header .qr img { width: 180px; height: 180px; display: block; margin: 0 auto; }
+  header .qrs { justify-self: end; display: flex; gap: 12px; }
+  header .qr { text-align: center; background: #fff; border-radius: 8px; padding: 12px 10px 8px; color: var(--navy); width: 200px; }
+  header .qr img { width: 170px; height: 170px; display: block; margin: 0 auto; }
   header .qr span { display: block; font-size: 15px; font-weight: 700; margin-top: 4px; line-height: 1.2; }
   .status { display: inline-block; background: var(--teal); color: #fff; border-radius: 30px; padding: 4px 18px; font-size: 18px;
             font-weight: 700; font-style: normal; margin-top: 12px; }
@@ -99,9 +100,11 @@
     <div class="sub">A Benchmark-Driven, Hardware-Aware Machine Learning Approach</div>
     <div class="authors">Madhura Melgiri (24110203)¹, Lavanya Gupta (24110184)², Prof. Ajay Singh</div>
     <div class="aff">¹Department of Electrical Engineering, ²Department of Chemical Engineering, Indian Institute of Technology Gandhinagar</div>
-    <div style="text-align:center"><span class="status">Final review · Turing House, IITGN · November 2026</span></div>
   </div>
-  <div class="qr"><img src="qr.svg" alt="QR code to the GitHub repository"><span>Code, data &amp; web tool<br>github.com/madhurrra-ma/cds-analyzer</span></div>
+  <div class="qrs">
+    <div class="qr"><img src="qr_app.svg" alt="QR code to the live web tool"><span>Try the web tool<br>cds-analyzer.streamlit.app</span></div>
+    <div class="qr"><img src="qr.svg" alt="QR code to the GitHub repository"><span>Code &amp; data<br>github.com/madhurrra-ma/cds-analyzer</span></div>
+  </div>
 </header>
 
 <div class="cols">
@@ -188,7 +191,7 @@
 <!-- ======================================================= column 2 -->
 <div class="col">
   <section>
-    <h2><span class="n">5</span>The tool: from CSV to explained bottlenecks</h2>
+    <h2><span class="n">5</span>The web tool: from CSV to explained bottlenecks</h2>
     <div class="body">
       <div class="pipe">
         <div class="step s1"><span class="tag">INPUT</span><b>Upload</b>Benchmark CSVs (any number), optional source code, perf output, lscpu</div>
@@ -200,6 +203,8 @@
         <div class="step s7"><span class="tag">D · REPORT</span><b>Report</b>HTML / Markdown, every part labelled by origin</div>
         <div class="step s8"><span class="tag">EXTRA</span><b>Collect &amp; API</b>Script generator for any Linux machine; FastAPI endpoints</div>
       </div>
+      <p class="obs"><b>Live:</b> <b class="t">cds-analyzer.streamlit.app</b> (Streamlit Community Cloud) runs the full tool on the bundled
+        PARAM Ananta and laptop data, or on any CSV you upload.</p>
       <p class="obs"><b>Design rule:</b> numbers are only ever computed by the analysis engine. The language model may not add numbers of its own (a validator
         checks every answer), and the page labels every result <b>MEASURED</b>, <b>PREDICTED</b> or <b>HYPOTHESIS</b>.</p>
     </div>

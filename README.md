@@ -5,7 +5,8 @@ predicted or hypothesis.
 
 **Status:** ✅ completed (final review, November 2026)\
 **Maintainers:** @madhurrra-ma (Madhura Melgiri), Lavanya Gupta · Mentor: Prof. Ajay Singh\
-**Started:** Autumn semester 2026
+**Started:** Autumn semester 2026\
+**Live demo:** https://cds-analyzer.streamlit.app (Streamlit Community Cloud; the AI explanation section needs a Gemini key and is off in the public demo)
 
 ![Final poster](docs/demos/completion_poster_preview.png)
 
@@ -45,6 +46,15 @@ Upload one or more benchmark CSV files (or use the bundled data) and pick a cond
 | **C · AI explanation** | Six-section explanation (performance, bottlenecks, algorithms, hardware, optimizations, evidence and confidence) written by Google Gemini from numbered evidence, with 8 preset questions or your own; every answer is validated and marked ok / flagged / rejected | **LLM interpretation**, checked against the evidence |
 | **D · Report** | Everything above in one HTML or Markdown document, each part labelled by origin | Mixed, labelled |
 | **Reference** | Algorithm properties verified line by line in the ASCYLIB-Cpp source, the machines behind the data (paste your own `lscpu`), benchmark and `perf` commands, the collection scripts, and a **script generator** for any Linux machine | Documentation |
+
+### Screenshots (live app, bundled PARAM Ananta data)
+
+| | |
+|---|---|
+| ![Overview](docs/demos/completion_app_1_overview.jpg) **A · Overview:** validation report and dataset summary | ![Scalability](docs/demos/completion_app_2_scalability.jpg) **A · Scalability:** throughput and speedup vs. threads |
+| ![Hardware counters](docs/demos/completion_app_3_hardware_counters.jpg) **A · Hardware counters:** LLC misses, IPC, cycles per operation | ![Findings](docs/demos/completion_app_4_findings.jpg) **A · Findings:** rule-based bottleneck indicators with evidence |
+| ![ML prediction](docs/demos/completion_app_5_ml_prediction.jpg) **B · ML prediction:** prediction, conformal interval, measured coverage, SHAP | ![AI explanation](docs/demos/completion_app_6_ai_explanation.jpg) **C · AI explanation:** question, evidence and validation (no key in the public demo) |
+| ![Report](docs/demos/completion_app_7_report.jpg) **D · Report:** one document, every part labelled by origin | ![Reference](docs/demos/completion_app_8_reference.jpg) **Reference:** algorithm properties verified in the ASCYLIB-Cpp source |
 
 Highlights:
 

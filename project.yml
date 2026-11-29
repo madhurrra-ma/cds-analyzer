@@ -4,6 +4,7 @@ status: completed   # proposed | launched | in-progress | mid-review | completed
 maintainers: [madhurrra-ma, Lavanya Gupta]
 mentor: Prof. Ajay Singh
 repo: https://github.com/madhurrra-ma/cds-analyzer
+demo: https://cds-analyzer.streamlit.app
 
 phases:
   launch:
