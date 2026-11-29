@@ -4,8 +4,7 @@ throughput with machine learning, and explains bottlenecks from hardware counter
 predicted or hypothesis.
 
 **Status:** ✅ completed (final review, November 2026)\
-**Maintainers:** @madhurrra-ma (Madhura Melgiri), Lavanya Gupta · Mentor: Prof. Ajay Singh\
-**Started:** Autumn semester 2026\
+**Maintainers:** @madhurrra-ma (Madhura Melgiri), @lvnygupta Lavanya Gupta · Mentor: Prof. Ajay Singh\
 **Live demo:** https://cds-analyzer.streamlit.app (Streamlit Community Cloud; the AI explanation section needs a Gemini key and is off in the public demo)
 
 ![Final poster](docs/demos/completion_poster_preview.png)
