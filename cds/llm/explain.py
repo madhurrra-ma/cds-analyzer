@@ -73,6 +73,7 @@ Use exactly these six level-2 Markdown headings, in this order:
 Under "Evidence and confidence", give a table: conclusion | label | evidence items | confidence."""
 
 _CACHE: dict[str, dict] = {}
+TIMEOUT_S = 90  # longest wait for one Gemini answer
 
 
 def user_prompt(items: list[dict], question: str | None = None) -> str:
@@ -250,7 +251,9 @@ def _gemini_call(client, s: dict, prompt: str, types=None) -> dict:
                 raise _CallFailed("overloaded", "The Gemini API is temporarily unavailable or overloaded. Try again shortly.")
             if code == 400:
                 raise _CallFailed("bad_request", "Gemini rejected the request (for example: the evidence is too long).")
-            if isinstance(e, (ConnectionError, TimeoutError)) or "connect" in text.lower():
+            if isinstance(e, TimeoutError) or "timeout" in type(e).__name__.lower() or "timed out" in text.lower():
+                raise _CallFailed("timeout", f"Gemini did not answer within {TIMEOUT_S} seconds. Try again, or ask a shorter question.")
+            if isinstance(e, ConnectionError) or "connect" in text.lower():
                 raise _CallFailed("connection", "Could not reach the Gemini API. Check the internet connection and try again.")
             raise _CallFailed("api", f"The Gemini API call failed ({type(e).__name__}).")
     else:
@@ -292,7 +295,9 @@ def explain(items: list[dict], question: str | None = None, *, client=None, sett
                 from google.genai import types
             except ImportError:
                 return {"ok": False, "kind": "sdk_missing", "message": "The 'google-genai' package is not installed. Run: pip install google-genai"}
-            out = _gemini_call(genai.Client(api_key=s["api_key"]), s, prompt, types)
+            # Without a timeout a stalled request leaves the page spinning forever.
+            client = genai.Client(api_key=s["api_key"], http_options=types.HttpOptions(timeout=TIMEOUT_S * 1000))
+            out = _gemini_call(client, s, prompt, types)
     except _CallFailed as f:
         return {"ok": False, "kind": f.kind, "message": f.message}
 

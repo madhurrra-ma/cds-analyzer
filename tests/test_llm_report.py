@@ -279,3 +279,12 @@ def test_explanation_limits(monkeypatch):
     assert not limits.counts_against_limit({"ok": True, "cached": True})
     assert not limits.counts_against_limit({"ok": False, "kind": "not_configured"})
     assert limits.counts_against_limit({"ok": False, "kind": "rate_limit"})
+
+
+def test_gemini_timeout_becomes_a_clear_message(items):
+    class ReadTimeout(Exception):
+        pass
+    r = explain.explain(items, client=FakeGemini(error=ReadTimeout("The read operation timed out")), settings=G, use_cache=False)
+    assert r == {"ok": False, "kind": "timeout", "message": r["message"]} and str(explain.TIMEOUT_S) in r["message"]
+    r = explain.explain(items, client=FakeGemini(error=TimeoutError()), settings=G, use_cache=False)
+    assert r["kind"] == "timeout"
