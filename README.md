@@ -5,6 +5,7 @@ predicted or hypothesis.
 
 **Status:** ✅ completed (final review, November 2026)\
 **Maintainers:** @madhurrra-ma (Madhura Melgiri), @lvnygupta Lavanya Gupta · Mentor: Prof. Ajay Singh\
+**Repository:** https://github.com/turing-house-community/cds-analyzer (Turing House) · mirror: https://github.com/madhurrra-ma/cds-analyzer\
 **Live demo:** https://cds-analyzer.streamlit.app (Streamlit Community Cloud; AI explanations are limited to 3 per visitor and 40 per day in the public demo)
 
 ![Final poster](docs/demos/completion_poster_preview.png)

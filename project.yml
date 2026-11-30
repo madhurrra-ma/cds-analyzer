@@ -3,7 +3,8 @@ name: "CDS Analyzer: AI-Assisted Performance Characterization of Concurrent Data
 status: completed   # proposed | launched | in-progress | mid-review | completed | paused | archived
 maintainers: [madhurrra-ma, lvnygupta]
 mentor: Prof. Ajay Singh
-repo: https://github.com/madhurrra-ma/cds-analyzer
+repo: https://github.com/turing-house-community/cds-analyzer
+mirror: https://github.com/madhurrra-ma/cds-analyzer   # same commits, kept in sync
 demo: https://cds-analyzer.streamlit.app
 
 phases:
