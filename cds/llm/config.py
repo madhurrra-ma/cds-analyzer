@@ -1,6 +1,6 @@
 """Settings for the explanation feature, read from environment variables or a .env file.
 
-Provider: Google Gemini. Key in GEMINI_API_KEY (or GOOGLE_API_KEY); default model gemini-flash-latest,
+Provider: Google Gemini. Key in GEMINI_API_KEY (or GOOGLE_API_KEY); default model gemini-3.5-flash-lite,
 changed with CDS_LLM_MODEL. The key is read on the server side only and is never written to the page, logs or reports.
 """
 from __future__ import annotations
@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 PROVIDERS = {
-    "gemini": {"name": "Google Gemini", "keys": ["GEMINI_API_KEY", "GOOGLE_API_KEY"], "model": "gemini-flash-latest",
+    "gemini": {"name": "Google Gemini", "keys": ["GEMINI_API_KEY", "GOOGLE_API_KEY"], "model": "gemini-3.5-flash-lite",
                "console": "aistudio.google.com (Get API key)", "package": "google-genai", "max_tokens": 8000},
 }
 DEFAULT_PROVIDER = "gemini"

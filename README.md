@@ -156,7 +156,8 @@ print(predict.explain(model, query.iloc[0].to_dict(), detail=True))   # SHAP by 
 ### The AI explanation (Google Gemini)
 1. Create a key at https://aistudio.google.com ("Get API key" → "Create API key").
 2. Copy `.env.example` to `.env` next to `app.py` and put the key after `GEMINI_API_KEY=`.
-3. Restart the app. `CDS_LLM_MODEL` selects the model (default `gemini-flash-latest`).
+3. Restart the app. `CDS_LLM_MODEL` selects the model (default `gemini-3.5-flash-lite`). If the chosen model is busy, too slow or retired,
+   the app answers with `gemini-3.5-flash-lite` instead and says so above the answer. Each request stops after 90 seconds.
 
 The key is read by the Python process only; it is never shown on the page, returned by the API or written to reports.
 On Streamlit Community Cloud, put the key in the app's **Settings → Secrets** as `GEMINI_API_KEY = "..."` instead of a `.env` file.

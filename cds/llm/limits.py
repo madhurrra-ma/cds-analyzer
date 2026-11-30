@@ -1,6 +1,6 @@
 """Limits on how many explanations can be generated, so a public deployment cannot use up the API key's quota.
 
-Two limits, both counted only when a request really reaches the provider (cached answers are free):
+Two limits, both counted only for new answers (cached answers and failed requests are free):
   per visitor   CDS_AI_SESSION_LIMIT   explanations per browser session
   per day       CDS_AI_DAILY_LIMIT     explanations per day for the whole app (all visitors together)
 
@@ -70,5 +70,6 @@ def check(session_used: int, daily_used: int, limits: dict) -> tuple[bool, str]:
 
 
 def counts_against_limit(result: dict) -> bool:
-    """True when the request actually reached the provider."""
-    return not result.get("cached") and result.get("kind") not in ("not_configured", "sdk_missing")
+    """True for a new answer from the provider. Failures (busy model, timeout) and cached answers are not counted,
+    so a visitor does not lose an explanation to a provider outage."""
+    return bool(result.get("ok")) and not result.get("cached")

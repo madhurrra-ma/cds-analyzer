@@ -58,7 +58,7 @@ def items(ctx):
 
 
 S = {"provider": "gemini", "configured": True, "api_key": "k", "model": "test-model", "max_tokens": 500, "key_name": "GEMINI_API_KEY"}
-G = {"provider": "gemini", "configured": True, "api_key": "k", "model": "gemini-flash-latest", "max_tokens": 8000, "key_name": "GEMINI_API_KEY"}
+G = {"provider": "gemini", "configured": True, "api_key": "k", "model": "gemini-3.5-flash-lite", "max_tokens": 8000, "key_name": "GEMINI_API_KEY"}
 
 
 def test_evidence_is_typed_and_numbered(items):
@@ -210,7 +210,7 @@ def test_gemini_is_the_provider(clean_env, monkeypatch):
     assert s["provider"] == "gemini" and not s["configured"]
     monkeypatch.setenv("GEMINI_API_KEY", "AIza-x")
     s = config.settings()
-    assert s["provider"] == "gemini" and s["configured"] and s["model"] == "gemini-flash-latest" and s["key_name"] == "GEMINI_API_KEY"
+    assert s["provider"] == "gemini" and s["configured"] and s["model"] == "gemini-3.5-flash-lite" and s["key_name"] == "GEMINI_API_KEY"
 
 
 def test_streamlit_cloud_is_detected_from_the_checkout_path(monkeypatch):
@@ -278,7 +278,7 @@ def test_explanation_limits(monkeypatch):
     assert limits.counts_against_limit({"ok": True, "cached": False})
     assert not limits.counts_against_limit({"ok": True, "cached": True})
     assert not limits.counts_against_limit({"ok": False, "kind": "not_configured"})
-    assert limits.counts_against_limit({"ok": False, "kind": "rate_limit"})
+    assert not limits.counts_against_limit({"ok": False, "kind": "overloaded"})              # outages do not cost a visitor
 
 
 def test_gemini_timeout_becomes_a_clear_message(items):
@@ -288,3 +288,19 @@ def test_gemini_timeout_becomes_a_clear_message(items):
     assert r == {"ok": False, "kind": "timeout", "message": r["message"]} and str(explain.TIMEOUT_S) in r["message"]
     r = explain.explain(items, client=FakeGemini(error=TimeoutError()), settings=G, use_cache=False)
     assert r["kind"] == "timeout"
+
+
+def test_busy_model_falls_back_to_the_fast_model(items):
+    class Busy(FakeGemini):
+        def generate_content(self, **kw):
+            self.calls.append(kw)
+            if kw["model"] != explain.FALLBACK_MODEL:
+                e = type("ServerError", (Exception,), {})("504 DEADLINE_EXCEEDED"); e.code = 504
+                raise e
+            return FakeGemini().generate_content(**kw)
+    c = Busy()
+    r = explain.explain(items, client=c, settings={**G, "model": "gemini-busy"}, use_cache=False)
+    assert r["ok"] and any(explain.FALLBACK_MODEL in w for w in r["warnings"])
+    assert [k["model"] for k in c.calls] == ["gemini-busy", explain.FALLBACK_MODEL]   # 504 is not retried, then one fallback call
+    r = explain.explain(items, client=FakeGemini(error=RuntimeError("boom")), settings={**G, "model": "gemini-busy"}, use_cache=False)
+    assert r["kind"] == "api"                                          # other errors do not trigger the fallback

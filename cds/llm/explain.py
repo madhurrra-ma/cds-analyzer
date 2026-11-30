@@ -74,6 +74,7 @@ Under "Evidence and confidence", give a table: conclusion | label | evidence ite
 
 _CACHE: dict[str, dict] = {}
 TIMEOUT_S = 90  # longest wait for one Gemini answer
+FALLBACK_MODEL = "gemini-3.5-flash-lite"  # fast model used when the chosen one is busy, retired or too slow
 
 
 def user_prompt(items: list[dict], question: str | None = None) -> str:
@@ -232,7 +233,7 @@ def _gemini_call(client, s: dict, prompt: str, types=None) -> dict:
             code = getattr(e, "code", None)
             text = str(e)
             key = s.get("key_name", "GEMINI_API_KEY")
-            if code in (429, 500, 503, 504) and attempt < 2:
+            if code in (429, 500, 503) and attempt < 2:  # 504 = the model ran out of time; retrying only repeats the wait
                 last = e
                 time.sleep(2 * (attempt + 1))
                 continue
@@ -282,29 +283,38 @@ def explain(items: list[dict], question: str | None = None, *, client=None, sett
         return {**_CACHE[key], "cached": True}
     prompt = user_prompt(items, question)
     t0 = time.time()
+    types_ = None
+    if client is None:
+        if not s["configured"]:
+            return {"ok": False, "kind": "not_configured",
+                    "message": f"No API key is configured. Set {s.get('key_name', config.KEY_NAME)} in a .env file (see .env.example) "
+                               "and restart the app."}
+        try:
+            from google import genai
+            from google.genai import types as types_
+        except ImportError:
+            return {"ok": False, "kind": "sdk_missing", "message": "The 'google-genai' package is not installed. Run: pip install google-genai"}
+        # Without a timeout a stalled request leaves the page spinning forever.
+        client = genai.Client(api_key=s["api_key"], http_options=types_.HttpOptions(timeout=TIMEOUT_S * 1000))
+    fallback_note = None
     try:
-        if client is not None:
-            out = _gemini_call(client, s, prompt)
-        else:
-            if not s["configured"]:
-                return {"ok": False, "kind": "not_configured",
-                        "message": f"No API key is configured. Set {s.get('key_name', config.KEY_NAME)} in a .env file (see .env.example) "
-                                   "and restart the app."}
-            try:
-                from google import genai
-                from google.genai import types
-            except ImportError:
-                return {"ok": False, "kind": "sdk_missing", "message": "The 'google-genai' package is not installed. Run: pip install google-genai"}
-            # Without a timeout a stalled request leaves the page spinning forever.
-            client = genai.Client(api_key=s["api_key"], http_options=types.HttpOptions(timeout=TIMEOUT_S * 1000))
-            out = _gemini_call(client, s, prompt, types)
+        out = _gemini_call(client, s, prompt, types_)
     except _CallFailed as f:
-        return {"ok": False, "kind": f.kind, "message": f.message}
+        # A busy or retired model should not break the demo: answer once with the fallback model instead.
+        if f.kind not in ("overloaded", "timeout", "model") or s["model"] == FALLBACK_MODEL:
+            return {"ok": False, "kind": f.kind, "message": f.message}
+        try:
+            out = _gemini_call(client, {**s, "model": FALLBACK_MODEL}, prompt, types_)
+        except _CallFailed as f2:
+            return {"ok": False, "kind": f2.kind, "message": f"{f.message} The fallback model {FALLBACK_MODEL} also failed: {f2.message}"}
+        fallback_note = f"{s['model']} was unavailable ({f.kind}), so {FALLBACK_MODEL} wrote this answer."
 
     text = out["text"]
     if not text:
         return {"ok": False, "kind": "empty", "message": "The model returned no text."}
     v = validate(text, items)
+    if fallback_note:
+        v["warnings"].insert(0, fallback_note)
     if out["truncated"]:
         v["warnings"].append("The answer was cut off at the length limit; raise CDS_LLM_MAX_TOKENS for a complete one.")
         v["status"] = "flagged" if v["status"] == "ok" else v["status"]
