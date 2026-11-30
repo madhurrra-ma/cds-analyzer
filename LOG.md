@@ -2,6 +2,15 @@
 Newest entries at the top. One or two lines each: what was tried, what worked, what broke, and why decisions were made.
 Tag event entries with [LAUNCH], [MIDPOINT], or [COMPLETION].
 
+## 2026-11-30
+- AI explanations switched on in the live demo (key stored in Streamlit Secrets). Limits added so the key's quota cannot
+  be used up: 3 explanations per visitor and 40 per day; cached answers and failed requests do not count.
+- gemini-3.8-flash and 3.7-flash returned 504/503 (overloaded) and the old default model name no longer existed. Default
+  changed to gemini-3.5-flash-lite (about 4 s per explanation); a busy model now falls back to it automatically, and every
+  request stops after 90 seconds instead of spinning forever.
+- On Streamlit Cloud the AI section explains how to add the key as a secret instead of reporting a missing .env file.
+- Repository re-created under the same name so the GitHub contributor list shows only the maintainers.
+
 ## 2026-11-29
 - [COMPLETION] Final poster updated with hardware-counter results, the new model and the web tool
   (`docs/talks/completion_poster.pdf`). Repository published and reorganised in the Turing House format.

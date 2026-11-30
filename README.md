@@ -52,7 +52,7 @@ Upload one or more benchmark CSV files (or use the bundled data) and pick a cond
 |---|---|
 | ![Overview](docs/demos/completion_app_1_overview.jpg) **A · Overview:** validation report and dataset summary | ![Scalability](docs/demos/completion_app_2_scalability.jpg) **A · Scalability:** throughput and speedup vs. threads |
 | ![Hardware counters](docs/demos/completion_app_3_hardware_counters.jpg) **A · Hardware counters:** LLC misses, IPC, cycles per operation | ![Findings](docs/demos/completion_app_4_findings.jpg) **A · Findings:** rule-based bottleneck indicators with evidence |
-| ![ML prediction](docs/demos/completion_app_5_ml_prediction.jpg) **B · ML prediction:** prediction, conformal interval, measured coverage, SHAP | ![AI explanation](docs/demos/completion_app_6_ai_explanation.jpg) **C · AI explanation:** question, evidence and validation (no key in the public demo) |
+| ![ML prediction](docs/demos/completion_app_5_ml_prediction.jpg) **B · ML prediction:** prediction, conformal interval, measured coverage, SHAP | ![AI explanation](docs/demos/completion_app_6_ai_explanation.jpg) **C · AI explanation:** Gemini's answer with MEASURED / HYPOTHESIS labels, evidence citations and the automatic validation result |
 | ![Report](docs/demos/completion_app_7_report.jpg) **D · Report:** one document, every part labelled by origin | ![Reference](docs/demos/completion_app_8_reference.jpg) **Reference:** algorithm properties verified in the ASCYLIB-Cpp source |
 
 Highlights:
