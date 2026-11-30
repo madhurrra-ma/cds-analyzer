@@ -252,3 +252,30 @@ def test_gemini_model_not_found_lists_usable_models(items):
                       SimpleNamespace(name="models/text-embedding-9", supported_actions=["embedContent"])]
     r = explain.explain(items, client=c, settings=G, use_cache=False)
     assert r["kind"] == "model" and "gemini-9-flash, gemini-9-pro" in r["message"] and "embedding" not in r["message"]
+
+
+def test_explanation_limits(monkeypatch):
+    import datetime as dt
+    from cds.llm import limits
+    monkeypatch.setattr(os, "environ", dict(os.environ))
+    for k in ("CDS_AI_SESSION_LIMIT", "CDS_AI_DAILY_LIMIT"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setattr(config, "on_streamlit_cloud", lambda: False)
+    assert limits.settings() == {"session": 0, "daily": 0}                      # own computer: unlimited
+    assert limits.check(99, 99, limits.settings()) == (True, "")
+    monkeypatch.setattr(config, "on_streamlit_cloud", lambda: True)
+    lim = limits.settings()
+    assert lim == {"session": 3, "daily": 40}
+    ok, text = limits.check(1, 10, lim)
+    assert ok and "2 of 3" in text and "30 left today" in text
+    assert limits.check(3, 10, lim)[0] is False and "per visitor" in limits.check(3, 10, lim)[1]
+    assert limits.check(0, 40, lim)[0] is False and "daily limit" in limits.check(0, 40, lim)[1]
+    monkeypatch.setenv("CDS_AI_SESSION_LIMIT", "0")
+    assert limits.settings()["session"] == 0                                      # 0 switches a limit off
+    c = limits.DailyCounter()
+    c.add(dt.date(2026, 11, 30)); c.add(dt.date(2026, 11, 30))
+    assert c.used(dt.date(2026, 11, 30)) == 2 and c.used(dt.date(2026, 12, 1)) == 0   # resets each day
+    assert limits.counts_against_limit({"ok": True, "cached": False})
+    assert not limits.counts_against_limit({"ok": True, "cached": True})
+    assert not limits.counts_against_limit({"ok": False, "kind": "not_configured"})
+    assert limits.counts_against_limit({"ok": False, "kind": "rate_limit"})

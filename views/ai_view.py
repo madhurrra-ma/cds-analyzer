@@ -4,10 +4,16 @@ from __future__ import annotations
 import streamlit as st
 
 from cds import service
-from cds.llm import config, evidence, explain
+from cds.llm import config, evidence, explain, limits
 from cds.ml import predict
 
 from . import ml_view
+
+
+@st.cache_resource
+def _daily_counter() -> limits.DailyCounter:
+    """One counter for the whole app process, shared by every visitor."""
+    return limits.DailyCounter()
 
 STATUS_BOX = {"ok": st.success, "flagged": st.warning, "rejected": st.error}
 STATUS_TEXT = {"ok": "Passed every automatic check.",
@@ -92,11 +98,19 @@ def render(ctx: dict) -> None:
 
     st.subheader("3. Explanation")
     key = (ctx["data_id"], ctx["cond_label"], question, tuple(focus), len(items))
-    if st.button("Generate explanation", type="primary", disabled=not s["configured"]):
+    lim, daily = limits.settings(), _daily_counter()
+    allowed, limit_text = limits.check(st.session_state.get("ai_calls", 0), daily.used(), lim)
+    if s["configured"] and limit_text:
+        (st.caption if allowed else st.warning)(limit_text)
+    if st.button("Generate explanation", type="primary", disabled=not (s["configured"] and allowed)):
         with st.spinner(f"Asking {s['provider_name']}… this can take up to a minute."):
             result = explain.explain(items, question)
+        if limits.counts_against_limit(result):
+            st.session_state["ai_calls"] = st.session_state.get("ai_calls", 0) + 1
+            daily.add()
         result["key"], result["evidence"] = key, items
         st.session_state["explanation"] = result
+        st.rerun()  # refresh the remaining-count line above the button
 
     result = st.session_state.get("explanation")
     if not result:

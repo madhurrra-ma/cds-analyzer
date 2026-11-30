@@ -5,7 +5,7 @@ predicted or hypothesis.
 
 **Status:** ✅ completed (final review, November 2026)\
 **Maintainers:** @madhurrra-ma (Madhura Melgiri), @lvnygupta Lavanya Gupta · Mentor: Prof. Ajay Singh\
-**Live demo:** https://cds-analyzer.streamlit.app (Streamlit Community Cloud; the AI explanation section needs a Gemini key and is off in the public demo)
+**Live demo:** https://cds-analyzer.streamlit.app (Streamlit Community Cloud; AI explanations are limited to 3 per visitor and 40 per day in the public demo)
 
 ![Final poster](docs/demos/completion_poster_preview.png)
 
@@ -159,6 +159,11 @@ print(predict.explain(model, query.iloc[0].to_dict(), detail=True))   # SHAP by 
 3. Restart the app. `CDS_LLM_MODEL` selects the model (default `gemini-flash-latest`).
 
 The key is read by the Python process only; it is never shown on the page, returned by the API or written to reports.
+On Streamlit Community Cloud, put the key in the app's **Settings → Secrets** as `GEMINI_API_KEY = "..."` instead of a `.env` file.
+
+**Limits** (so a public deployment cannot use up the key's quota): on Streamlit Cloud each visitor can generate 3
+explanations and the whole app 40 per day; reused (cached) answers do not count. Change them with
+`CDS_AI_SESSION_LIMIT` and `CDS_AI_DAILY_LIMIT` (0 switches a limit off). Running on your own computer has no limit.
 Without a key the rest of the app works normally. Identical requests are answered from a cache.
 
 ### PARAM Ananta hardware-counter dataset
